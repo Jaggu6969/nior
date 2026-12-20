@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR18 — Premium 18+ Streaming Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & THEME VARIABLES
+    ========================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Dark Theme (Default) */
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-elevated: #18181f;
+      --bg-hover: #22222c;
+      --bg-glass: rgba(12, 12, 16, 0.82);
+
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --accent-glow: rgba(225, 29, 72, 0.35);
+
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --violet: #8b5cf6;
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.65);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 70px;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8f9fb;
+      --bg-secondary: #ffffff;
+      --bg-elevated: #ffffff;
+      --bg-hover: #f1f3f7;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+
+      --text-primary: #111318;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+
+      --border-subtle: rgba(17, 19, 24, 0.08);
+      --border-strong: rgba(17, 19, 24, 0.16);
+
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.1);
+      --accent-glow: rgba(225, 29, 72, 0.22);
+
+      --shadow-sm: 0 4px 12px rgba(17, 19, 24, 0.06);
+      --shadow-md: 0 12px 28px rgba(17, 19, 24, 0.1);
+      --shadow-lg: 0 24px 54px rgba(17, 19, 24, 0.16);
+    }
+
+    /* =========================================
+       2. RESET & BASE STYLES
+    ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: var(--radius-full);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       3. AGE VERIFICATION GATE (18+ MODAL)
+    ========================================= */
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 5, 8, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .age-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .age-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-lg), 0 0 60px var(--accent-soft);
+      transform: scale(1);
+      transition: transform var(--transition-smooth);
+    }
+
+    .age-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .age-card h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .age-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+
+    .age-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .age-disclaimer {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       4. BUTTONS & INTERACTIVE CONTROLS
+    ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 10px 26px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: var(--radius-full);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.08);
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================
+       5. HEADER & NAVIGATION
+    ========================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+
+    .brand:hover {
+      transform: scale(1.03);
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, var(--accent), #9f1239);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-link.live-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 42px 0 42px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Theme Switcher Pill */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.04);
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .saved-badge {
+      position: relative;
+    }
+
+    .saved-count {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .saved-count.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 199;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(310px, 85vw);
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-subtle);
+      z-index: 200;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transform: translateX(-100%);
+      transition: transform var(--transition-smooth);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-links .nav-link {
+      text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    /* =========================================
+       6. CATEGORY RIBBON BAR
+    ========================================= */
+    .category-ribbon {
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      transition: background-color var(--transition-smooth);
+    }
+
+    .ribbon-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+    }
+
+    .ribbon-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      padding: 2px 0;
+    }
+
+    .ribbon-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .cat-pill:hover {
+      transform: translateY(-2px) scale(1.04);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .all-cats-btn {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .all-cats-btn:hover, .all-cats-btn.open {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    /* =========================================
+       7. HERO SPOTLIGHT BANNER
+    ========================================= */
+    .main-content {
+      padding: 28px 0 64px;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      padding: 36px;
+      margin-bottom: 34px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(225, 29, 72, 0.55), transparent 52%),
+        radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.4), transparent 50%),
+        linear-gradient(135deg, #160c18 0%, #241023 48%, #0d0d14 100%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero:hover .hero-bg {
+      transform: scale(1.05);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.65) 55%, rgba(9, 9, 11, 0.25) 100%);
+    }
+
+    .hero-content {
+      max-width: 620px;
+      color: #ffffff;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 22px;
+      max-width: 540px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =========================================
+       8. FULL CATEGORY DIRECTORY PANEL
+    ========================================= */
+    .directory-panel {
+      margin-bottom: 36px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: none;
+      animation: fadeSlideDown 0.3s ease forwards;
+    }
+
+    .directory-panel.open {
+      display: block;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .directory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .directory-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .directory-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+
+    .cat-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth), background-color var(--transition-fast);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent-soft);
+      background: var(--bg-hover);
+    }
+
+    .cat-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      transition: transform var(--transition-fast);
+    }
+
+    .cat-card:hover .cat-icon {
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    .cat-meta {
+      min-width: 0;
+    }
+
+    .cat-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-count {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       9. TOOLBAR & FILTERS
+    ========================================= */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .result-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quality-group {
+      display: inline-flex;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .quality-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .quality-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sort-select {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       10. VIDEO CARD GRID & HOVER/SCALE ANIMATIONS
+    ========================================= */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform var(--transition-smooth),
+        box-shadow var(--transition-smooth),
+        border-color var(--transition-smooth);
+      will-change: transform;
+    }
+
+    .video-card:hover {
+      transform: translateY(-7px) scale(1.025);
+      border-color: rgba(225, 29, 72, 0.5);
+      box-shadow: var(--shadow-md), 0 10px 28px var(--accent-soft);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #14141b;
+    }
+
+    .thumb-art {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .video-card:hover .thumb-art {
+      transform: scale(1.09);
+      filter: brightness(1.08);
+    }
+
+    /* Subtle animated glow & preview overlay */
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.05) 45%, rgba(0, 0, 0, 0.72) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast);
+    }
+
+    .play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(225, 29, 72, 0.92);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+    }
+
+    .video-card:hover .play-circle {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .thumb-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .quality-tag {
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .quality-tag.q-4k {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #09090b;
+      border-color: transparent;
+    }
+
+    .quality-tag.q-vr {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .bookmark-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      opacity: 0.85;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .bookmark-btn:hover {
+      transform: scale(1.14);
+      background: var(--accent);
+    }
+
+    .bookmark-btn.saved {
+      background: var(--accent);
+      color: #fff;
+      opacity: 1;
+    }
+
+    .duration-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      z-index: 2;
+    }
+
+    .preview-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(225, 29, 72, 0.9);
+      color: #fff;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      z-index: 2;
+    }
+
+    .video-card:hover .preview-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated preview scrubber bar on hover */
+    .preview-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.18);
+      z-index: 3;
+    }
+
+    .preview-progress {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s linear;
+    }
+
+    .video-card:hover .preview-progress {
+      width: 100%;
+      transition: width 3.2s linear;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color var(--transition-fast);
+    }
+
+    .video-card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .creator-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .creator-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .creator-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .creator-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .verified-icon {
+      color: #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .card-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .stat-rating {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-hover);
+      color: var(--text-secondary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* =========================================
+       11. VIDEO PLAYER MODAL
+    ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 5, 8, 0.84);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .player-modal {
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.94) translateY(12px);
+      transition: transform var(--transition-smooth);
+    }
+
+    .modal-backdrop.open .player-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .player-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #050508;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .player-art-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.85;
+    }
+
+    .player-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .big-play {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 36px var(--accent-glow);
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+      margin-bottom: 12px;
+    }
+
+    .big-play:hover {
+      transform: scale(1.1);
+      background: var(--accent-hover);
+    }
+
+    .player-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 16px 20px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scrubber {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .scrubber-fill {
+      height: 100%;
+      width: 24%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      transform: scale(1.1) rotate(90deg);
+      background: var(--accent);
+    }
+
+    .modal-details {
+      padding: 24px;
+    }
+
+    .modal-details h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .modal-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================
+       12. TOAST NOTIFICATION & FOOTER
+    ========================================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-col li a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .compliance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-hover);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       13. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+    ========================================= */
+    @media (max-width: 1200px) {
+      .video-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        min-height: 300px;
+        padding: 26px;
+      }
+      .theme-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 14px;
+      }
+      :root {
+        --header-h: 64px;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .search-wrap {
+        max-width: none;
+      }
+      .search-input {
+        height: 38px;
+        font-size: 0.85rem;
+        padding: 0 34px 0 36px;
+      }
+      .video-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .directory-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .hero {
+        min-height: 260px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .hero p {
+        font-size: 0.88rem;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar-right {
+        justify-content: space-between;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .age-card {
+        padding: 28px 20px;
+      }
+      .brand-text {
+        display: none;
+      }
+      .theme-toggle {
+        padding: 0 10px;
+        height: 38px;
+      }
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 18+ AGE VERIFICATION GATE ================= -->
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="age-card">
+      <div class="age-badge">18+</div>
+      <h1 id="ageTitle">Adults Only Content</h1>
+      <p>
+        This website contains age-restricted adult entertainment intended strictly for individuals who are at least
+        <strong>18 years of age</strong> (or the age of majority in your jurisdiction).
+      </p>
+      <div class="age-actions">
+        <button class="btn btn-primary" id="enterBtn">I am 18 or older — Enter Site</button>
+        <button class="btn btn-secondary" id="exitBtn">I am under 18 — Leave</button>
+      </div>
+      <div class="age-disclaimer">
+        RTA Restricted To Adults • 18 U.S.C. § 2257 Compliance • Parental controls supported
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="container header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="icon-btn mobile-menu-btn" id="openDrawerBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#" class="brand" id="logoReset">
+          <span class="brand-text">NOIR</span>
+          <span class="brand-mark">18+</span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <button class="nav-link active" data-nav="All">Explore</button>
+        <button class="nav-link" data-nav="Trending">Trending</button>
+        <button class="nav-link" data-nav="Verified Creators">Creators</button>
+        <button class="nav-link" data-nav="VR & 360°">VR 360°</button>
+        <button class="nav-link live-dot" data-nav="Live Cams">Live Cams</button>
+      </nav>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search categories, creators, tags..." autocomplete="off" />
+        <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn saved-badge" id="watchlistToggle" title="Saved Watchlist" aria-label="Toggle Watchlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="saved-count" id="savedCount">0</span>
+        </button>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch Light and Dark Theme">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+          <span class="theme-label" id="themeLabel">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <div class="brand">
+        <span>NOIR</span>
+        <span class="brand-mark">18+</span>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawer-links">
+      <button class="nav-link active" data-nav="All">🔥 Explore All</button>
+      <button class="nav-link" data-nav="Trending">⚡ Trending Now</button>
+      <button class="nav-link" data-nav="Verified Creators">✓ Verified Creators</button>
+      <button class="nav-link" data-nav="4K Ultra HD">🎬 4K Ultra HD</button>
+      <button class="nav-link" data-nav="VR & 360°">🥽 VR & 360°</button>
+      <button class="nav-link live-dot" data-nav="Live Cams">Live Cams</button>
+      <button class="nav-link" id="drawerCategoriesBtn">📂 All 28 Categories</button>
+    </div>
+  </aside>
+
+  <!-- ================= CATEGORY RIBBON ================= -->
+  <div class="category-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-scroll" id="categoryRibbon" role="tablist" aria-label="Quick Categories"></div>
+      <button class="all-cats-btn" id="toggleDirectoryBtn" aria-expanded="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        All Categories
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="container main-content">
+
+    <!-- Featured Hero Banner -->
+    <section class="hero" id="heroBanner" aria-label="Featured Premiere">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="badge badge-accent">Featured Premiere</span>
+          <span class="badge badge-gold">4K 60FPS</span>
+          <span class="badge badge-glass">Verified Studio</span>
+        </div>
+        <h2>Midnight Velvet: Exclusive Director's Cut</h2>
+        <p>
+          Stream cinema-grade 4K productions, immersive VR experiences, and verified independent creators with zero buffering and full privacy controls.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="heroPlayBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch Preview
+          </button>
+          <button class="btn btn-secondary" id="heroBrowseBtn">Browse All 28 Categories</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Full Category Directory -->
+    <section class="directory-panel" id="directoryPanel" aria-label="Complete Category Directory">
+      <div class="directory-header">
+        <div>
+          <h3>Complete Category Directory</h3>
+          <span>Select any category to filter the feed instantly</span>
+        </div>
+        <button class="btn btn-ghost" id="closeDirectoryBtn">Close ✕</button>
+      </div>
+      <div class="directory-grid" id="directoryGrid"></div>
+    </section>
+
+    <!-- Filter & Sort Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <h2 class="section-title" id="feedHeading">Trending &amp; Featured</h2>
+        <span class="result-count" id="resultCount">0 videos</span>
+      </div>
+      <div class="toolbar-right">
+        <div class="quality-group" role="group" aria-label="Quality filter">
+          <button class="quality-btn active" data-quality="ALL">All</button>
+          <button class="quality-btn" data-quality="4K">4K</button>
+          <button class="quality-btn" data-quality="VR">VR</button>
+          <button class="quality-btn" data-quality="HD">HD</button>
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort videos">
+          <option value="trending">Sort: Trending</option>
+          <option value="views">Sort: Most Viewed</option>
+          <option value="rating">Sort: Top Rated</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="duration">Sort: Longest</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Responsive Video Grid -->
+    <section class="video-grid" id="videoGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- ================= VIDEO PREVIEW MODAL ================= -->
+  <div class="modal-backdrop" id="playerBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="player-modal">
+      <div class="player-screen">
+        <div class="player-art-bg" id="modalArtBg"></div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close preview">✕</button>
+        <div class="player-center">
+          <button class="big-play" id="modalPlayToggle" aria-label="Play or pause preview">
+            <svg id="modalPlayIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+          <div id="modalPlayState" style="font-size:0.85rem;font-weight:600;opacity:0.9;">Click to simulate HD stream preview</div>
+        </div>
+        <div class="player-controls">
+          <div class="scrubber" id="modalScrubber">
+            <div class="scrubber-fill" id="modalScrubberFill"></div>
+          </div>
+          <div class="controls-row">
+            <span id="modalTime">04:12 / 24:18</span>
+            <span id="modalQualityLabel" style="font-weight:700;color:#fbbf24;">4K ULTRA HD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-details">
+        <h3 id="modalTitle">Video Title</h3>
+        <div class="modal-meta-bar">
+          <div class="creator-info">
+            <div class="creator-avatar" id="modalAvatar">N</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <strong id="modalCreator">Creator Name</strong>
+                <span class="verified-icon" title="Verified Creator">✓</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);" id="modalStats">1.2M views • 98% Liked</div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" id="modalLikeBtn">👍 Like (<span id="modalLikeCount">98%</span>)</button>
+            <button class="btn btn-primary" id="modalSaveBtn">🔖 Save to Watchlist</button>
+          </div>
+        </div>
+        <div class="card-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:12px;">
+            <span>NOIR</span>
+            <span class="brand-mark">18+</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);max-width:340px;">
+            A modern, privacy-first 18+ streaming interface engineered for fluid playback, verified creators, and effortless mobile-to-desktop browsing.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#" data-footer-cat="Trending">Trending Now</a></li>
+            <li><a href="#" data-footer-cat="4K Ultra HD">4K Ultra HD</a></li>
+            <li><a href="#" data-footer-cat="VR & 360°">VR &amp; 360°</a></li>
+            <li><a href="#" data-footer-cat="Live Cams">Live Cams</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Creators</h4>
+          <ul>
+            <li><a href="#" onclick="showToast('Creator verification portal opened');return false;">Creator Verification</a></li>
+            <li><a href="#" onclick="showToast('Studio partnership guide opened');return false;">Studio Partnerships</a></li>
+            <li><a href="#" onclick="showToast('Content guidelines opened');return false;">Content Standards</a></li>
+            <li><a href="#" onclick="showToast('Monetization dashboard opened');return false;">Revenue Share</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trust &amp; Compliance</h4>
+          <ul>
+            <li><a href="#" onclick="showToast('18 U.S.C. § 2257 statement displayed');return false;">2257 Record Keeping</a></li>
+            <li><a href="#" onclick="showToast('DMCA takedown center opened');return false;">DMCA &amp; Copyright</a></li>
+            <li><a href="#" onclick="showToast('Parental filtering instructions opened');return false;">Parental Controls (RTA)</a></li>
+            <li><a href="#" onclick="showToast('Privacy & cookie policy opened');return false;">Privacy &amp; Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NOIR18 Media. All performers are verified consenting adults (18+).</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="compliance-pill">RTA Certified</span>
+          <span class="compliance-pill">2257 Compliant</span>
+          <span class="compliance-pill">SSL Encrypted</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    /* -----------------------------------------
+       1. COMPREHENSIVE 28-CATEGORY CATALOG
+    ----------------------------------------- */
+    const CATEGORIES = [
+      { id: 'All', name: 'All Videos', icon: '🔥', count: '142K' },
+      { id: 'Trending', name: 'Trending', icon: '⚡', count: '18.4K' },
+      { id: '4K Ultra HD', name: '4K Ultra HD', icon: '🎬', count: '24.1K' },
+      { id: 'Verified Creators', name: 'Verified Creators', icon: '✓', count: '31.5K' },
+      { id: 'Amateur', name: 'Amateur', icon: '📱', count: '44.8K' },
+      { id: 'Couples', name: 'Couples', icon: '❤️', count: '19.2K' },
+      { id: 'POV', name: 'POV', icon: '🎥', count: '22.6K' },
+      { id: 'VR & 360°', name: 'VR & 360°', icon: '🥽', count: '6.8K' },
+      { id: 'Live Cams', name: 'Live Cams', icon: '🔴', count: '1.9K' },
+      { id: 'Solo Female', name: 'Solo Female', icon: '✨', count: '26.4K' },
+      { id: 'Solo Male', name: 'Solo Male', icon: '🔥', count: '9.1K' },
+      { id: 'Romantic & Sensual', name: 'Romantic & Sensual', icon: '🌹', count: '14.3K' },
+      { id: 'Roleplay', name: 'Roleplay', icon: '🎭', count: '16.7K' },
+      { id: 'Cosplay', name: 'Cosplay', icon: '🦊', count: '8.5K' },
+      { id: 'Lingerie & Glamour', name: 'Lingerie & Glamour', icon: '💎', count: '15.9K' },
+      { id: 'Fetish & BDSM', name: 'Fetish & BDSM', icon: '⛓️', count: '12.4K' },
+      { id: 'Massage & Spa', name: 'Massage & Spa', icon: '🕯️', count: '11.2K' },
+      { id: 'Mature & MILF', name: 'Mature & MILF', icon: '🍷', count: '21.0K' },
+      { id: 'BBW & Curvy', name: 'BBW & Curvy', icon: '🍑', count: '13.6K' },
+      { id: 'LGBTQ+', name: 'LGBTQ+', icon: '🌈', count: '17.8K' },
+      { id: 'Lesbian', name: 'Lesbian', icon: '💋', count: '15.2K' },
+      { id: 'Threesome & Group', name: 'Threesome & Group', icon: '🥂', count: '10.9K' },
+      { id: 'Hardcore', name: 'Hardcore', icon: '💥', count: '29.3K' },
+      { id: 'Softcore & Art', name: 'Softcore & Art', icon: '🎨', count: '7.4K' },
+      { id: 'Outdoors & Travel', name: 'Outdoors & Travel', icon: '🌴', count: '6.2K' },
+      { id: 'Animated & Hentai', name: 'Animated & Hentai', icon: '🎌', count: '19.7K' },
+      { id: 'Audio & ASMR', name: 'Audio & ASMR', icon: '🎧', count: '5.3K' },
+      { id: 'Vintage & Classics', name: 'Vintage & Classics', icon: '🎞️', count: '4.9K' },
+      { id: 'Behind the Scenes', name: 'Behind the Scenes', icon: '🎬', count: '3.8K' }
+    ];
+
+    /* -----------------------------------------
+       2. CURATED VIDEO DATASET
+    ----------------------------------------- */
+    const VIDEOS = [
+      {
+        id: 'v1',
+        title: 'Midnight Velvet: Exclusive Penthouse Suite Cut',
+        creator: 'Elena Noir',
+        avatarColor: '#e11d48',
+        views: 2450000,
+        rating: 98,
+        duration: '24:18',
+        durationSec: 1458,
+        quality: '4K',
+        dateOrder: 24,
+        palette: ['#881337', '#be123c', '#18181b'],
+        categories: ['Trending', '4K Ultra HD', 'Verified Creators', 'Romantic & Sensual', 'Lingerie & Glamour']
+      },
+      {
+        id: 'v2',
+        title: 'After-Hours Neon Penthouse — Immersive 180° POV',
+        creator: 'VesperVR Studios',
+        avatarColor: '#7c3aed',
+        views: 1840000,
+        rating: 97,
+        duration: '31:45',
+        durationSec: 1905,
+        quality: 'VR',
+        dateOrder: 23,
+        palette: ['#4c1d95', '#7c3aed', '#0f172a'],
+        categories: ['Trending', 'VR & 360°', 'POV', '4K Ultra HD', 'Roleplay']
+      },
+      {
+        id: 'v3',
+        title: 'Real Couples Late-Night Unscripted Session',
+        creator: 'Maya & Leo',
+        avatarColor: '#059669',
+        views: 3120000,
+        rating: 99,
+        duration: '19:04',
+        durationSec: 1144,
+        quality: '4K',
+        dateOrder: 22,
+        palette: ['#064e3b', '#059669', '#111827'],
+        categories: ['Trending', 'Amateur', 'Couples', 'Romantic & Sensual', 'Verified Creators']
+      },
+      {
+        id: 'v4',
+        title: 'Silk & Shadows: High-Fashion Lingerie Showcase',
+        creator: 'Sienna Luxe',
+        avatarColor: '#db2777',
+        views: 980000,
+        rating: 95,
+        duration: '14:52',
+        durationSec: 892,
+        quality: '4K',
+        dateOrder: 21,
+        palette: ['#831843', '#db2777', '#18181b'],
+        categories: ['Lingerie & Glamour', 'Solo Female', 'Softcore & Art', '4K Ultra HD']
+      },
+      {
+        id: 'v5',
+        title: 'Crimson Dungeon: Consensual Shibari & Roleplay',
+        creator: 'Mistress Rhea',
+        avatarColor: '#991b1b',
+        views: 1410000,
+        rating: 96,
+        duration: '28:30',
+        durationSec: 1710,
+        quality: 'HD',
+        dateOrder: 20,
+        palette: ['#450a0a', '#b91c1c', '#09090b'],
+        categories: ['Fetish & BDSM', 'Roleplay', 'Hardcore', 'Verified Creators']
+      },
+      {
+        id: 'v6',
+        title: 'Cyberpunk Cosplay Afterparty — Full Uncut Reel',
+        creator: 'Kira Cosplay',
+        avatarColor: '#2563eb',
+        views: 1620000,
+        rating: 97,
+        duration: '22:10',
+        durationSec: 1330,
+        quality: '4K',
+        dateOrder: 19,
+        palette: ['#1e3a8a', '#ec4899', '#09090b'],
+        categories: ['Cosplay', 'Trending', 'Roleplay', 'Solo Female', '4K Ultra HD']
+      },
+      {
+        id: 'v7',
+        title: 'Aromatherapy Candlelit Deep-Tissue Spa Escape',
+        creator: 'Serenity Studio',
+        avatarColor: '#d97706',
+        views: 1190000,
+        rating: 94,
+        duration: '26:15',
+        durationSec: 1575,
+        quality: 'HD',
+        dateOrder: 18,
+        palette: ['#78350f', '#d97706', '#1c1917'],
+        categories: ['Massage & Spa', 'Romantic & Sensual', 'Couples', 'Softcore & Art']
+      },
+      {
+        id: 'v8',
+        title: 'Live Studio Stream Replay: Interactive Q&A Night',
+        creator: 'Chloe Live',
+        avatarColor: '#e11d48',
+        views: 870000,
+        rating: 93,
+        duration: '42:18',
+        durationSec: 2538,
+        quality: 'HD',
+        dateOrder: 17,
+        palette: ['#701a75', '#e11d48', '#09090b'],
+        categories: ['Live Cams', 'Amateur', 'Solo Female', 'Verified Creators']
+      },
+      {
+        id: 'v9',
+        title: 'Golden Hour Villa: Luxury Mature Elegance',
+        creator: 'Victoria Vane',
+        avatarColor: '#b45309',
+        views: 2180000,
+        rating: 98,
+        duration: '25:40',
+        durationSec: 1540,
+        quality: '4K',
+        dateOrder: 16,
+        palette: ['#713f12', '#ca8a04', '#18181b'],
+        categories: ['Mature & MILF', '4K Ultra HD', 'Lingerie & Glamour', 'Hardcore', 'Trending']
+      },
+      {
+        id: 'v10',
+        title: 'Curvy Confidence: Studio Boudoir Unfiltered',
+        creator: 'Amara Curves',
+        avatarColor: '#9333ea',
+        views: 1340000,
+        rating: 96,
+        duration: '18:22',
+        durationSec: 1102,
+        quality: '4K',
+        dateOrder: 15,
+        palette: ['#581c87', '#c026d3', '#111827'],
+        categories: ['BBW & Curvy', 'Verified Creators', 'Solo Female', 'Lingerie & Glamour']
+      },
+      {
+        id: 'v11',
+        title: 'Velvet Chemistry: Two Women, One Rainy Evening',
+        creator: 'Luna & Jade',
+        avatarColor: '#0284c7',
+        views: 1950000,
+        rating: 98,
+        duration: '27:08',
+        durationSec: 1628,
+        quality: '4K',
+        dateOrder: 14,
+        palette: ['#0c4a6e', '#0284c7', '#0f172a'],
+        categories: ['Lesbian', 'LGBTQ+', 'Romantic & Sensual', '4K Ultra HD', 'Trending']
+      },
+      {
+        id: 'v12',
+        title: 'Champagne Penthouse: Three-Way VIP Afterparty',
+        creator: 'Noir Collective',
+        avatarColor: '#be123c',
+        views: 2790000,
+        rating: 97,
+        duration: '34:50',
+        durationSec: 2090,
+        quality: '4K',
+        dateOrder: 13,
+        palette: ['#4c0519', '#e11d48', '#18181b'],
+        categories: ['Threesome & Group', 'Hardcore', '4K Ultra HD', 'Trending']
+      },
+      {
+        id: 'v13',
+        title: 'Neo-Tokyo Midnight: 60FPS Stylized 3D Animation',
+        creator: 'SakuraRender',
+        avatarColor: '#c026d3',
+        views: 2210000,
+        rating: 96,
+        duration: '16:40',
+        durationSec: 1000,
+        quality: '4K',
+        dateOrder: 12,
+        palette: ['#3b0764', '#f43f5e', '#0f172a'],
+        categories: ['Animated & Hentai', 'Cosplay', 'Trending', '4K Ultra HD']
+      },
+      {
+        id: 'v14',
+        title: 'Binaural 3D Whisper: Late-Night Intimate ASMR',
+        creator: 'Aria Audio',
+        avatarColor: '#0d9488',
+        views: 690000,
+        rating: 99,
+        duration: '38:12',
+        durationSec: 2292,
+        quality: 'HD',
+        dateOrder: 11,
+        palette: ['#134e4a', '#14b8a6', '#09090b'],
+        categories: ['Audio & ASMR', 'Roleplay', 'Softcore & Art', 'Solo Female']
+      },
+      {
+        id: 'v15',
+        title: 'Mediterranean Cliffside Villa — Private Sunset',
+        creator: 'Solstice Films',
+        avatarColor: '#ea580c',
+        views: 1050000,
+        rating: 95,
+        duration: '21:14',
+        durationSec: 1274,
+        quality: '4K',
+        dateOrder: 10,
+        palette: ['#7c2d12', '#f97316', '#18181b'],
+        categories: ['Outdoors & Travel', 'Couples', 'Romantic & Sensual', '4K Ultra HD']
+      },
+      {
+        id: 'v16',
+        title: '1970s 35mm Restored Cinema Archive — Vol. IV',
+        creator: 'RetroVault',
+        avatarColor: '#a16207',
+        views: 540000,
+        rating: 94,
+        duration: '45:00',
+        durationSec: 2700,
+        quality: 'HD',
+        dateOrder: 9,
+        palette: ['#451a03', '#b45309', '#1c1917'],
+        categories: ['Vintage & Classics', 'Softcore & Art', 'Mature & MILF']
+      },
+      {
+        id: 'v17',
+        title: 'Solo Spotlight: Athletic Locker Room Sessions',
+        creator: 'Dante Fit',
+        avatarColor: '#4f46e5',
+        views: 780000,
+        rating: 95,
+        duration: '15:30',
+        durationSec: 930,
+        quality: '4K',
+        dateOrder: 8,
+        palette: ['#1e1b4b', '#4f46e5', '#09090b'],
+        categories: ['Solo Male', 'LGBTQ+', 'Amateur', '4K Ultra HD']
+      },
+      {
+        id: 'v18',
+        title: 'On Set With Noir: Lighting, Bloopers & Interviews',
+        creator: 'NOIR Originals',
+        avatarColor: '#52525b',
+        views: 620000,
+        rating: 97,
+        duration: '17:55',
+        durationSec: 1075,
+        quality: 'HD',
+        dateOrder: 7,
+        palette: ['#27272a', '#e11d48', '#09090b'],
+        categories: ['Behind the Scenes', 'Verified Creators', 'Softcore & Art']
+      },
+      {
+        id: 'v19',
+        title: 'First-Person Suite Encounter — 8K Stereoscopic VR',
+        creator: 'PulseVR',
+        avatarColor: '#6d28d9',
+        views: 1520000,
+        rating: 98,
+        duration: '29:45',
+        durationSec: 1785,
+        quality: 'VR',
+        dateOrder: 6,
+        palette: ['#2e1065', '#9333ea', '#09090b'],
+        categories: ['VR & 360°', 'POV', 'Hardcore', 'Mature & MILF']
+      },
+      {
+        id: 'v20',
+        title: 'Pride After Dark: Intimate Loft Collection',
+        creator: 'Spectrum Collective',
+        avatarColor: '#0ea5e9',
+        views: 930000,
+        rating: 96,
+        duration: '23:19',
+        durationSec: 1399,
+        quality: '4K',
+        dateOrder: 5,
+        palette: ['#0c4a6e', '#ec4899', '#18181b'],
+        categories: ['LGBTQ+', 'Couples', 'Threesome & Group', 'Verified Creators']
+      }
+    ];
+
+    /* -----------------------------------------
+       3. STATE MANAGEMENT
+    ----------------------------------------- */
+    const state = {
+      category: 'All',
+      quality: 'ALL',
+      sort: 'trending',
+      search: '',
+      watchlistOnly: false,
+      savedIds: new Set(JSON.parse(localStorage.getItem('noir18_saved') || '[]')),
+      likedIds: new Set(JSON.parse(localStorage.getItem('noir18_liked') || '[]')),
+      activeVideo: null,
+      isPlaying: false,
+      playTimer: null
+    };
+
+    /* -----------------------------------------
+       4. DOM REFERENCES
+    ----------------------------------------- */
+    const $ = (id) => document.getElementById(id);
+    const ageGate = $('ageGate');
+    const categoryRibbon = $('categoryRibbon');
+    const directoryPanel = $('directoryPanel');
+    const directoryGrid = $('directoryGrid');
+    const toggleDirectoryBtn = $('toggleDirectoryBtn');
+    const videoGrid = $('videoGrid');
+    const searchInput = $('searchInput');
+    const searchClear = $('searchClear');
+    const sortSelect = $('sortSelect');
+    const feedHeading = $('feedHeading');
+    const resultCount = $('resultCount');
+    const savedCount = $('savedCount');
+    const watchlistToggle = $('watchlistToggle');
+    const themeToggle = $('themeToggle');
+    const themeIcon = $('themeIcon');
+    const themeLabel = $('themeLabel');
+    const playerBackdrop = $('playerBackdrop');
+    const toastEl = $('toast');
+
+    /* -----------------------------------------
+       5. HELPERS
+    ----------------------------------------- */
+    function formatViews(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M views';
+      if (num >= 1000) return Math.round(num / 1000) + 'K views';
+      return num + ' views';
+    }
+
+    function buildArtworkStyle([c1, c2, c3]) {
+      return `background: radial-gradient(circle at 22% 28%, ${c2} 0%, transparent 58%), radial-gradient(circle at 82% 76%, ${c1} 0%, transparent 62%), linear-gradient(135deg, ${c3} 0%, ${c1} 100%);`;
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    /* -----------------------------------------
+       6. AGE VERIFICATION GATE
+    ----------------------------------------- */
+    if (sessionStorage.getItem('noir18_verified') === 'true') {
+      ageGate.classList.add('hidden');
+    } else {
+      document.body.classList.add('modal-open');
+    }
+
+    $('enterBtn').addEventListener('click', () => {
+      sessionStorage.setItem('noir18_verified', 'true');
+      ageGate.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+      showToast('Age verified — Welcome to NOIR18');
+    });
+
+    $('exitBtn').addEventListener('click', () => {
+      window.location.href = 'https://www.google.com';
+    });
+
+    /* -----------------------------------------
+       7. LIGHT / DARK THEME SWITCHER
+    ----------------------------------------- */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('noir18_theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('noir18_theme') ||
+      (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(`Switched to ${next.charAt(0).toUpperCase() + next.slice(1)} Mode`);
+    });
+
+    /* -----------------------------------------
+       8. RENDER CATEGORIES (RIBBON + DIRECTORY)
+    ----------------------------------------- */
+    function renderCategories() {
+      categoryRibbon.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-pill ${state.category === cat.id && !state.watchlistOnly ? 'active' : ''}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">
+          ${cat.icon} ${cat.name}
+        </button>
+      `).join('');
+
+      directoryGrid.innerHTML = CATEGORIES.filter(c => c.id !== 'All').map(cat => `
+        <button class="cat-card ${state.category === cat.id ? 'active' : ''}" data-cat="${cat.id}">
+          <div class="cat-icon">${cat.icon}</div>
+          <div class="cat-meta">
+            <span class="cat-name">${cat.name}</span>
+            <span class="cat-count">${cat.count} videos</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(catId, closeDir = false) {
+      state.category = catId;
+      state.watchlistOnly = false;
+      watchlistToggle.style.borderColor = '';
+      if (closeDir) {
+        directoryPanel.classList.remove('open');
+        toggleDirectoryBtn.classList.remove('open');
+        toggleDirectoryBtn.setAttribute('aria-expanded', 'false');
+      }
+      document.querySelectorAll('.nav-link[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === catId);
+      });
+      renderCategories();
+      renderVideos();
+    }
+
+    categoryRibbon.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill');
+      if (btn) selectCategory(btn.dataset.cat);
+    });
+
+    directoryGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.cat-card');
+      if (card) {
+        selectCategory(card.dataset.cat, true);
+        feedHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    function toggleDirectory(forceOpen) {
+      const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !directoryPanel.classList.contains('open');
+      directoryPanel.classList.toggle('open', willOpen);
+      toggleDirectoryBtn.classList.toggle('open', willOpen);
+      toggleDirectoryBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) {
+        directoryPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    toggleDirectoryBtn.addEventListener('click', () => toggleDirectory());
+    $('closeDirectoryBtn').addEventListener('click', () => toggleDirectory(false));
+    $('heroBrowseBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDirectory(true);
+    });
+
+    /* -----------------------------------------
+       9. FILTER, SORT & RENDER VIDEO GRID
+    ----------------------------------------- */
+    function getFilteredVideos() {
+      const q = state.search.trim().toLowerCase();
+
+      let list = VIDEOS.filter(v => {
+        if (state.watchlistOnly && !state.savedIds.has(v.id)) return false;
+        if (!state.watchlistOnly && state.category !== 'All' && !v.categories.includes(state.category)) return false;
+        if (state.quality !== 'ALL' && v.quality !== state.quality) return false;
+        if (q) {
+          const hay = `${v.title} ${v.creator} ${v.categories.join(' ')} ${v.quality}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sorters = {
+        trending: (a, b) => (b.views * b.rating) - (a.views * a.rating),
+        views: (a, b) => b.views - a.views,
+        rating: (a, b) => b.rating - a.rating,
+        newest: (a, b) => b.dateOrder - a.dateOrder,
+        duration: (a, b) => b.durationSec - a.durationSec
+      };
+      list.sort(sorters[state.sort] || sorters.trending);
+      return list;
+    }
+
+    function updateSavedCounter() {
+      savedCount.textContent = state.savedIds.size;
+      savedCount.classList.toggle('visible', state.savedIds.size > 0);
+    }
+
+    function toggleSaveVideo(id) {
+      if (state.savedIds.has(id)) {
+        state.savedIds.delete(id);
+        showToast('Removed from Watchlist');
+      } else {
+        state.savedIds.add(id);
+        showToast('Saved to Watchlist');
+      }
+      localStorage.setItem('noir18_saved', JSON.stringify([...state.savedIds]));
+      updateSavedCounter();
+      renderVideos();
+      if (state.activeVideo && state.activeVideo.id === id) {
+        updateModalButtons();
+      }
+    }
+
+    function renderVideos() {
+      const items = getFilteredVideos();
+
+      if (state.watchlistOnly) {
+        feedHeading.textContent = 'Your Saved Watchlist';
+      } else if (state.category === 'All') {
+        feedHeading.textContent = state.search ? `Search Results for "${state.search}"` : 'Trending & Featured';
+      } else {
+        feedHeading.textContent = state.category;
+      }
+
+      resultCount.textContent = `${items.length} ${items.length === 1 ? 'video' : 'videos'}`;
+
+      if (!items.length) {
+        videoGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>No matching videos found</h3>
+            <p>Try clearing your search query, switching quality filters, or browsing all 28 categories.</p>
+            <button class="btn btn-primary" id="resetFiltersBtn">Reset All Filters</button>
+          </div>
+        `;
+        $('resetFiltersBtn').addEventListener('click', resetAllFilters);
+        return;
+      }
+
+      videoGrid.innerHTML = items.map(v => {
+        const isSaved = state.savedIds.has(v.id);
+        const qClass = v.quality === '4K' ? 'q-4k' : v.quality === 'VR' ? 'q-vr' : '';
+        return `
+          <article class="video-card" data-id="${v.id}" tabindex="0" aria-label="${v.title}">
+            <div class="thumb-wrap">
+              <div class="thumb-art" style="${buildArtworkStyle(v.palette)}"></div>
+              <div class="thumb-overlay">
+                <div class="play-circle" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </div>
+              </div>
+              <div class="thumb-top">
+                <span class="quality-tag ${qClass}">${v.quality}</span>
+                <button class="bookmark-btn ${isSaved ? 'saved' : ''}" data-save="${v.id}" title="${isSaved ? 'Remove from Watchlist' : 'Save to Watchlist'}" aria-label="Save video">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <span class="preview-label">Preview</span>
+              <span class="duration-tag">${v.duration}</span>
+              <div class="preview-bar"><div class="preview-progress"></div></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${v.title}</h3>
+              <div class="creator-row">
+                <div class="creator-info">
+                  <span class="creator-avatar" style="background:${v.avatarColor}">${v.creator.charAt(0)}</span>
+                  <span class="creator-name">${v.creator}</span>
+                  <span class="verified-icon" title="Verified">✓</span>
+                </div>
+              </div>
+              <div class="card-tags">
+                ${v.categories.slice(0, 3).map(tag => `<span class="mini-tag">${tag}</span>`).join('')}
+              </div>
+              <div class="card-stats">
+                <span>${formatViews(v.views)}</span>
+                <span class="stat-rating">👍 ${v.rating}%</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetAllFilters() {
+      state.category = 'All';
+      state.quality = 'ALL';
+      state.sort = 'trending';
+      state.search = '';
+      state.watchlistOnly = false;
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      sortSelect.value = 'trending';
+      document.querySelectorAll('.quality-btn').forEach(b => b.classList.toggle('active', b.dataset.quality === 'ALL'));
+      selectCategory('All');
+    }
+
+    /* -----------------------------------------
+       10. VIDEO PREVIEW MODAL
+    ----------------------------------------- */
+    function openVideoModal(videoId) {
+      const video = VIDEOS.find(v => v.id === videoId);
+      if (!video) return;
+      state.activeVideo = video;
+      state.isPlaying = false;
+      clearInterval(state.playTimer);
+
+      $('modalArtBg').setAttribute('style', buildArtworkStyle(video.palette));
+      $('modalTitle').textContent = video.title;
+      $('modalAvatar').textContent = video.creator.charAt(0);
+      $('modalAvatar').style.background = video.avatarColor;
+      $('modalCreator').textContent = video.creator;
+      $('modalStats').textContent = `${formatViews(video.views)} • ${video.rating}% Liked • ${video.quality}`;
+      $('modalTime').textContent = `00:00 / ${video.duration}`;
+      $('modalQualityLabel').textContent = video.quality === '4K' ? '4K ULTRA HD' : video.quality === 'VR' ? 'VR 180° / 360°' : '1080P FULL HD';
+      $('modalScrubberFill').style.width = '18%';
+      $('modalPlayState').textContent = 'Click to simulate stream preview';
+      $('modalPlayIcon').innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+      $('modalTags').innerHTML = video.categories.map(c => `<button class="cat-pill" style="padding:5px 12px;font-size:0.78rem;" data-modal-cat="${c}">${c}</button>`).join('');
+
+      updateModalButtons();
+      playerBackdrop.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function updateModalButtons() {
+      if (!state.activeVideo) return;
+      const isSaved = state.savedIds.has(state.activeVideo.id);
+      const isLiked = state.likedIds.has(state.activeVideo.id);
+      $('modalSaveBtn').textContent = isSaved ? '✓ Saved in Watchlist' : '🔖 Save to Watchlist';
+      $('modalLikeBtn').innerHTML = `${isLiked ? '❤️ Liked' : '👍 Like'} (${state.activeVideo.rating}%)`;
+    }
+
+    function closeVideoModal() {
+      playerBackdrop.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      state.isPlaying = false;
+      clearInterval(state.playTimer);
+    }
+
+    $('modalPlayToggle').addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) {
+        $('modalPlayIcon').innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+        $('modalPlayState').textContent = 'Streaming preview...';
+        let progress = parseFloat($('modalScrubberFill').style.width) || 18;
+        state.playTimer = setInterval(() => {
+          progress = progress >= 100 ? 0 : progress + 2;
+          $('modalScrubberFill').style.width = progress + '%';
+        }, 250);
+      } else {
+        $('modalPlayIcon').innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+        $('modalPlayState').textContent = 'Preview paused';
+        clearInterval(state.playTimer);
+      }
+    });
+
+    $('modalScrubber').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      $('modalScrubberFill').style.width = pct + '%';
+    });
+
+    $('modalSaveBtn').addEventListener('click', () => {
+      if (state.activeVideo) toggleSaveVideo(state.activeVideo.id);
+    });
+
+    $('modalLikeBtn').addEventListener('click', () => {
+      if (!state.activeVideo) return;
+      const id = state.activeVideo.id;
+      if (state.likedIds.has(id)) {
+        state.likedIds.delete(id);
+        showToast('Like removed');
+      } else {
+        state.likedIds.add(id);
+        showToast('Added to Liked Videos');
+      }
+      localStorage.setItem('noir18_liked', JSON.stringify([...state.likedIds]));
+      updateModalButtons();
+    });
+
+    $('modalTags').addEventListener('click', (e) => {
+      const tagBtn = e.target.closest('[data-modal-cat]');
+      if (tagBtn) {
+        closeVideoModal();
+        selectCategory(tagBtn.dataset.modalCat);
+      }
+    });
+
+    $('closeModalBtn').addEventListener('click', closeVideoModal);
+    playerBackdrop.addEventListener('click', (e) => {
+      if (e.target === playerBackdrop) closeVideoModal();
+    });
+
+    /* -----------------------------------------
+       11. EVENT BINDINGS & NAVIGATION
+    ----------------------------------------- */
+    videoGrid.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-save]');
+      if (saveBtn) {
+        e.stopPropagation();
+        toggleSaveVideo(saveBtn.dataset.save);
+        return;
+      }
+      const card = e.target.closest('.video-card');
+      if (card) openVideoModal(card.dataset.id);
+    });
+
+    videoGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.video-card');
+        if (card) {
+          e.preventDefault();
+          openVideoModal(card.dataset.id);
+        }
+      }
+    });
+
+    $('heroPlayBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openVideoModal('v1');
+    });
+
+    $('heroBanner').addEventListener('click', () => openVideoModal('v1'));
+
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      searchClear.classList.toggle('visible', state.search.length > 0);
+      renderVideos();
+    });
+
+    searchClear.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      renderVideos();
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderVideos();
+    });
+
+    document.querySelectorAll('.quality-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.quality = btn.dataset.quality;
+        renderVideos();
+      });
+    });
+
+    watchlistToggle.addEventListener('click', () => {
+      state.watchlistOnly = !state.watchlistOnly;
+      watchlistToggle.style.borderColor = state.watchlistOnly ? 'var(--accent)' : '';
+      renderCategories();
+      renderVideos();
+    });
+
+    // Header & Drawer Nav Links
+    document.querySelectorAll('.nav-link[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectCategory(btn.dataset.nav);
+        closeDrawer();
+      });
+    });
+
+    // Footer Category Links
+    document.querySelectorAll('[data-footer-cat]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectCategory(link.dataset.footerCat);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    $('logoReset').addEventListener('click', (e) => {
+      e.preventDefault();
+      resetAllFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile Drawer Controls
+    const mobileDrawer = $('mobileDrawer');
+    const drawerBackdrop = $('drawerBackdrop');
+
+    function openDrawer() {
+      mobileDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      if (ageGate.classList.contains('hidden') && !playerBackdrop.classList.contains('open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    $('openDrawerBtn').addEventListener('click', openDrawer);
+    $('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    $('drawerCategoriesBtn').addEventListener('click', () => {
+      closeDrawer();
+      toggleDirectory(true);
+    });
+
+    // Global Escape Key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (playerBackdrop.classList.contains('open')) closeVideoModal();
+        if (mobileDrawer.classList.contains('open')) closeDrawer();
+      }
+    });
+
+    /* -----------------------------------------
+       12. INITIALIZE
+    ----------------------------------------- */
+    updateSavedCounter();
+    renderCategories();
+    renderVideos();
+  </script>
+</body>
+</html>
